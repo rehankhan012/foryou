@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My wifey ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle at center, #2a001a 0%, #000000 85%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+/* Dim overlay */
+.dimOverlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    opacity:0;
+    transition:0.8s ease;
+    pointer-events:none;
+    z-index:2;
+}
+
+/* Ring */
+.ringBox{
+    font-size:110px;
+    cursor:pointer;
+    animation:pulse 2s infinite;
+    z-index:4;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* Proposal screen */
+.container{
+    display:none;
+    text-align:center;
+    z-index:4;
+}
+
+/* Floating Glass Card */
+.letterBox{
+    display:none;
+    max-width:520px;
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter: blur(14px);
+    background: rgba(0,0,0,0.55);
+    box-shadow: 0 0 80px rgba(255,0,100,0.4);
+    animation: fadeIn 1.5s ease forwards, floatCard 6s infinite ease-in-out;
+    z-index:5;
+}
+
+@keyframes floatCard{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0px);}
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:52px;
+    margin-bottom:25px;
+}
+
+button{
+    padding:12px 28px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:linear-gradient(45deg,#ff2a6d,#ff6fa5);
+    color:white;
+    box-shadow:0 0 25px rgba(255,0,100,0.6);
+}
+
+.no{
+    background:white;
+    color:#ff2a6d;
+    position:relative;
+}
+
+.typewriter{
+    line-height:1.9;
+    white-space:pre-line;
+    font-size:17px;
+}
+
+.sparkle{
+    color:#ff4d88;
+    animation:spark 1s infinite alternate;
+}
+
+@keyframes spark{
+    from{text-shadow:0 0 5px #ff2a6d;}
+    to{text-shadow:0 0 25px #ff6fa5;}
+}
+
+/* Depth petals */
+.petal{
+    position:absolute;
+    width:40px;
+    height:40px;
+    background-image:url('https://i.imgur.com/9Xn6H9F.png');
+    background-size:cover;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.95);}
+    to{opacity:1;transform:scale(1);}
+}
+
+.surprise{
+    display:none;
+    margin-top:20px;
+    font-size:18px;
+    color:#ff85b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dimOverlay" id="dimOverlay"></div>
+
+<div class="ringBox" onclick="openProposal()">🎁💍</div>
+
+<div class="container" id="mainContent">
+    <h1>My wifey ❤️</h1>
+    <button class="yes" onclick="showLetter()">Yes 💖</button>
+    <button class="no" id="noBtn">No 😅</button>
+</div>
+
+<div class="letterBox" id="letterBox">
+    <h1>To My wifey ❤️</h1>
+    <div class="typewriter" id="letterText"></div>
+    <div class="surprise" id="surpriseMessage">
+        💌 One more thing...  
+        You are my destiny, my always, my everything.  
+        And I will love you beyond words. ❤️
+    </div>
+</div>
+
+<audio id="ringSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+
+/* Depth Petals */
+function createPetal(){
+    let petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(8+Math.random()*6)+"s";
+
+    if(Math.random()>0.5){
+        petal.style.filter="blur(3px)";
+        petal.style.opacity="0.6";
+        petal.style.zIndex="0";
+        petal.style.transform="scale(1.5)";
+    } else {
+        petal.style.filter="blur(0px)";
+        petal.style.opacity="0.9";
+        petal.style.zIndex="3";
+    }
+
+    document.body.appendChild(petal);
+    setTimeout(()=>{petal.remove();},14000);
+}
+setInterval(createPetal, 600);
+
+/* No button runs */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.top=Math.random()*70+"%";
+    noBtn.style.left=Math.random()*70+"%";
+});
+
+/* Open proposal */
+function openProposal(){
+    document.getElementById("ringSound").play();
+    document.querySelector(".ringBox").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+}
+
+/* Typewriter */
+const message = `From the moment you came into my life,
+everything changed.
+
+You are my peace, my happiness,
+my safe place.
+
+I don’t want just moments.
+I want a lifetime.
+I want every tomorrow.
+I want every dream.
+
+If love had a meaning,
+it would be you.
+
+And if eternity exists,
+I want it with you.
+
+I choose you my wifey.
+Today.
+Tomorrow.
+And Forever. ❤️`;
+
+let i=0;
+
+function showLetter(){
+    document.getElementById("mainContent").style.display="none";
+    document.getElementById("dimOverlay").style.opacity="0.6";
+    document.getElementById("letterBox").style.display="block";
+    typeWriter();
+}
+
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("letterText").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    } else {
+        document.getElementById("letterText").innerHTML =
+        document.getElementById("letterText").innerHTML.replace("Forever",
+        "<span class='sparkle'>Forever</span>");
+        document.getElementById("surpriseMessage").style.display="block";
+    }
+}
+
+</script>
+
+</body>
+</html>
